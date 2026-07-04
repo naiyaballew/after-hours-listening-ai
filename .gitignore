@@ -1,0 +1,12 @@
+# NEVER upload your API key
+.streamlit/secrets.toml
+
+# Python + virtual environment cruft (machine-specific, don't upload)
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# local scratch files
+playlist_verified.json
+p.json

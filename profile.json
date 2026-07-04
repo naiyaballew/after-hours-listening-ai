@@ -1,0 +1,426 @@
+{
+  "owner_note": "Listening fingerprint derived from ~56k Apple Music play-history rows, 2018-2026. Skip-filtered (completed = plays - skips). Collab credits folded into primary artist.",
+  "overall_skip_rate": 0.648,
+  "top_artists": [
+    {
+      "artist": "Summer Walker",
+      "completed": 1781,
+      "skip_rate": 0.282
+    },
+    {
+      "artist": "Ariana Grande",
+      "completed": 1152,
+      "skip_rate": 0.439
+    },
+    {
+      "artist": "Gunna",
+      "completed": 1137,
+      "skip_rate": 0.305
+    },
+    {
+      "artist": "Drake",
+      "completed": 1034,
+      "skip_rate": 0.384
+    },
+    {
+      "artist": "Roddy Ricch",
+      "completed": 886,
+      "skip_rate": 0.324
+    },
+    {
+      "artist": "Babyface Ray",
+      "completed": 834,
+      "skip_rate": 0.32
+    },
+    {
+      "artist": "Lil Durk",
+      "completed": 830,
+      "skip_rate": 0.332
+    },
+    {
+      "artist": "Future",
+      "completed": 790,
+      "skip_rate": 0.383
+    },
+    {
+      "artist": "SZA",
+      "completed": 639,
+      "skip_rate": 0.28
+    },
+    {
+      "artist": "Young Thug",
+      "completed": 637,
+      "skip_rate": 0.268
+    },
+    {
+      "artist": "YoungBoy Never Broke Again",
+      "completed": 597,
+      "skip_rate": 0.364
+    },
+    {
+      "artist": "Mariah the Scientist",
+      "completed": 552,
+      "skip_rate": 0.307
+    },
+    {
+      "artist": "Lil Baby",
+      "completed": 546,
+      "skip_rate": 0.371
+    },
+    {
+      "artist": "Justin Bieber",
+      "completed": 477,
+      "skip_rate": 0.345
+    },
+    {
+      "artist": "Beyonc\u00e9",
+      "completed": 470,
+      "skip_rate": 0.299
+    },
+    {
+      "artist": "Kehlani",
+      "completed": 465,
+      "skip_rate": 0.338
+    },
+    {
+      "artist": "Latto",
+      "completed": 447,
+      "skip_rate": 0.31
+    },
+    {
+      "artist": "PARTYNEXTDOOR",
+      "completed": 434,
+      "skip_rate": 0.323
+    },
+    {
+      "artist": "Chris Brown",
+      "completed": 412,
+      "skip_rate": 0.321
+    },
+    {
+      "artist": "H.E.R.",
+      "completed": 386,
+      "skip_rate": 0.376
+    }
+  ],
+  "top_songs": [
+    {
+      "song": "Summer Walker - Session 32",
+      "completed": 173
+    },
+    {
+      "song": "Summer Walker - Body",
+      "completed": 134
+    },
+    {
+      "song": "Tems - I'm Not Sure",
+      "completed": 125
+    },
+    {
+      "song": "Summer Walker - I'm There",
+      "completed": 124
+    },
+    {
+      "song": "Babyface Ray - Go Yard",
+      "completed": 99
+    },
+    {
+      "song": "Justin Bieber - YUKON",
+      "completed": 92
+    },
+    {
+      "song": "BandGang Lonnie Bands - Talk That 2020",
+      "completed": 86
+    },
+    {
+      "song": "Toosii & Jacquees - Never Leave",
+      "completed": 85
+    },
+    {
+      "song": "Summer Walker - Girls Need Love",
+      "completed": 84
+    },
+    {
+      "song": "Ariana Grande - thank u, next",
+      "completed": 81
+    },
+    {
+      "song": "Roddy Ricch - High Fashion (feat. Mustard)",
+      "completed": 78
+    },
+    {
+      "song": "kwn - idea of love",
+      "completed": 78
+    },
+    {
+      "song": "Ariana Grande - needy",
+      "completed": 77
+    },
+    {
+      "song": "Summer Walker - CPR",
+      "completed": 77
+    },
+    {
+      "song": "Future & Lil Uzi Vert - That's It",
+      "completed": 75
+    },
+    {
+      "song": "Summer Walker & USHER - Come Thru",
+      "completed": 75
+    },
+    {
+      "song": "Ariana Grande - imagine",
+      "completed": 74
+    },
+    {
+      "song": "PARTYNEXTDOOR & Rihanna - BELIEVE IT",
+      "completed": 72
+    },
+    {
+      "song": "Summer Walker - Smartwater",
+      "completed": 71
+    },
+    {
+      "song": "Tink - Signs",
+      "completed": 69
+    }
+  ],
+  "genre_families": [
+    {
+      "family": "Hip-Hop / Rap",
+      "pct": 26.64
+    },
+    {
+      "family": "R&B / Soul",
+      "pct": 23.89
+    },
+    {
+      "family": "Pop",
+      "pct": 15.93
+    },
+    {
+      "family": "Rock / Alt",
+      "pct": 13.16
+    },
+    {
+      "family": "Electronic / Dance",
+      "pct": 8.24
+    },
+    {
+      "family": "Afro / Reggae / World",
+      "pct": 4.72
+    },
+    {
+      "family": "Soundtrack / Other",
+      "pct": 2.7
+    },
+    {
+      "family": "Gospel / Christian",
+      "pct": 2.5
+    },
+    {
+      "family": "Country",
+      "pct": 1.63
+    },
+    {
+      "family": "Jazz / Blues",
+      "pct": 0.59
+    }
+  ],
+  "listening_clock": {
+    "peak_hour": 22,
+    "quiet_hour": 8,
+    "summary": "Strong night-owl pattern. Listening peaks 10pm-1am and is near-silent around 8am. Very little morning listening data."
+  },
+  "eras": [
+    {
+      "year": 2018,
+      "age": 17,
+      "era": "Soft R&B Era",
+      "top_artists": [
+        "Summer Walker",
+        "Ariana Grande",
+        "H.E.R."
+      ]
+    },
+    {
+      "year": 2019,
+      "age": 18,
+      "era": "Hard Rap Era (Detroit pivot)",
+      "top_artists": [
+        "Summer Walker",
+        "Roddy Ricch",
+        "Ariana Grande"
+      ]
+    },
+    {
+      "year": 2020,
+      "age": 19,
+      "era": "Hard Rap Era",
+      "top_artists": [
+        "Future",
+        "Summer Walker",
+        "Tory Lanez"
+      ]
+    },
+    {
+      "year": 2021,
+      "age": 20,
+      "era": "Durk & Drake",
+      "top_artists": [
+        "Lil Durk",
+        "Drake",
+        "Summer Walker"
+      ]
+    },
+    {
+      "year": 2022,
+      "age": 21,
+      "era": "Detroit / Babyface Ray",
+      "top_artists": [
+        "Gunna",
+        "Babyface Ray",
+        "Lil Durk"
+      ]
+    },
+    {
+      "year": 2023,
+      "age": 22,
+      "era": "Quiet Year",
+      "top_artists": [
+        "Gunna",
+        "Rod Wave",
+        "Rylo Rodriguez"
+      ]
+    },
+    {
+      "year": 2024,
+      "age": 23,
+      "era": "The Kendrick Year",
+      "top_artists": [
+        "Kendrick Lamar",
+        "Ariana Grande",
+        "Beyonc\u00e9"
+      ]
+    },
+    {
+      "year": 2025,
+      "age": 24,
+      "era": "Full Circle to R&B",
+      "top_artists": [
+        "Summer Walker",
+        "Mariah the Scientist",
+        "Gunna"
+      ]
+    },
+    {
+      "year": 2026,
+      "age": 25,
+      "era": "Now",
+      "top_artists": [
+        "Latto",
+        "Drake",
+        "kwn"
+      ]
+    }
+  ],
+  "explicit_favorites": [
+    "Latto - Hostage (feat. 21 Savage)",
+    "Kehlani - Out The Window",
+    "Justin Bieber - PETTING ZOO",
+    "Kirk Franklin - Looking for You",
+    "SZA - Low",
+    "Marvin Winans - Draw Me Close to You / Thy Will Be Done",
+    "Michael Jackson - You Rock My World",
+    "Ciara - Promise",
+    "Fabolous - Make Me Better (feat. Ne-Yo)",
+    "Ciara - Body Party",
+    "SZA - Ghost in the Machine (feat. Phoebe Bridgers)",
+    "Kenny Lattimore - For You",
+    "Big Sean - Research (feat. Ariana Grande)",
+    "Mariah the Scientist - From A Woman",
+    "Justin Bieber - E.T.A.",
+    "YoungBoy Never Broke Again - Freeddawg",
+    "SahBabii - Lost All My Feelings",
+    "GloRilla - LET HER COOK",
+    "Gunna - clear my rain (feat. Leon Bridges)",
+    "Gunna - $$$ (feat. Normani)",
+    "Jazmine Sullivan - Roster",
+    "Big Sean - Body Language (feat. Ty Dolla $ign & Jhen\u00e9 Aiko)",
+    "Ciara - I Bet",
+    "Summer Walker - Girls Need Love",
+    "Chris Brown - Yo (Excuse Me Miss)",
+    "PARTYNEXTDOOR - R e a l W o m a n",
+    "Bow Wow - Bounce With Me (feat. Xscape)",
+    "Ariana Grande - 7 rings",
+    "Tay-K - The Race",
+    "Erykah Badu - Other Side of the Game",
+    "YoungBoy Never Broke Again - Put It On Me",
+    "Patrick Riddick & D'vyne Worship - Without You",
+    "Kendrick Lamar - wacced out murals",
+    "Gunna - Oh Okay (feat. Young Thug & Lil Baby)",
+    "Kierra Sheard - You Don't Know",
+    "SZA - Saturn",
+    "Future, Metro Boomin & Kendrick Lamar - Like That",
+    "SZA - Far",
+    "Mariah the Scientist - Out of Luck",
+    "Billie Eilish - BIRDS OF A FEATHER"
+  ],
+  "most_skipped": [
+    {
+      "artist": "Travis Scott",
+      "skip_rate": 0.514
+    },
+    {
+      "artist": "Mac Miller",
+      "skip_rate": 0.488
+    },
+    {
+      "artist": "Alina Baraz",
+      "skip_rate": 0.462
+    },
+    {
+      "artist": "21 Savage",
+      "skip_rate": 0.446
+    },
+    {
+      "artist": "Cardi B",
+      "skip_rate": 0.444
+    },
+    {
+      "artist": "Jhen\u00e9 Aiko",
+      "skip_rate": 0.44
+    }
+  ],
+  "ride_or_die": [
+    {
+      "artist": "Tems",
+      "skip_rate": 0.207
+    },
+    {
+      "artist": "Sabrina Carpenter",
+      "skip_rate": 0.217
+    },
+    {
+      "artist": "Jacquees",
+      "skip_rate": 0.222
+    },
+    {
+      "artist": "Young Thug",
+      "skip_rate": 0.268
+    },
+    {
+      "artist": "SZA",
+      "skip_rate": 0.28
+    },
+    {
+      "artist": "Summer Walker",
+      "skip_rate": 0.282
+    }
+  ],
+  "caveats": [
+    "Genre is playlist-derived, not per-play.",
+    "2022-2023 volume dip is likely a sync gap, not reduced listening.",
+    "A skip is a strong but imperfect signal of dislike."
+  ]
+}

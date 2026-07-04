@@ -1,0 +1,17 @@
+{
+  "playlist_title": "Rock diagnostic — all real famous songs",
+  "songs": [
+    {"artist": "Paramore", "title": "Misery Business"},
+    {"artist": "Linkin Park", "title": "Numb"},
+    {"artist": "Foo Fighters", "title": "Best of You"},
+    {"artist": "Twenty One Pilots", "title": "Stressed Out"},
+    {"artist": "The Weeknd", "title": "Gasoline"},
+    {"artist": "Imagine Dragons", "title": "Demons"},
+    {"artist": "Post Malone", "title": "rockstar"},
+    {"artist": "Billie Eilish", "title": "bury a friend"},
+    {"artist": "Arctic Monkeys", "title": "Do I Wanna Know?"},
+    {"artist": "Lana Del Rey", "title": "Born To Die"},
+    {"artist": "Fall Out Boy", "title": "Sugar We're Goin Down"},
+    {"artist": "Coldplay", "title": "The Scientist"}
+  ]
+}

@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>After Hours — 8 Years of Listening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#14111F; --dusk:#221C36; --panel:#2A2440; --panel2:#322A4D;
+  --amber:#F4A259; --rose:#E96A8B; --mist:#9D96B8; --cream:#F3EEE7;
+  --line:rgba(157,150,184,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:'Hanken Grotesk',system-ui,sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.mono{font-family:'Space Mono',monospace}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mist)}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,40px);line-height:1.05;letter-spacing:-.01em;margin:10px 0 6px}
+.sub{color:var(--mist);font-size:15px;max-width:60ch}
+section{padding:64px 0;border-top:1px solid var(--line)}
+
+/* HERO */
+.hero{padding:64px 0 40px;border:none;position:relative}
+.hero h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(46px,9vw,104px);line-height:.92;
+  letter-spacing:-.03em;margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero .lede{color:var(--mist);font-size:17px;max-width:48ch}
+.clockwrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-top:36px}
+.clockbox{flex:0 0 auto}
+.clockcaption{flex:1;min-width:240px}
+.clockcaption .big{font-family:'Fraunces',serif;font-size:42px;color:var(--amber);line-height:1}
+.statrow{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.stat{background:var(--dusk);border:1px solid var(--line);border-radius:14px;padding:16px 18px;flex:1;min-width:140px}
+.stat .n{font-family:'Fraunces',serif;font-size:30px;font-weight:600}
+.stat .l{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-top:2px}
+
+/* BARS */
+.bars{margin-top:26px;display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px}
+.bar .nm{font-size:14px;font-weight:500;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:26px;background:var(--dusk);border-radius:7px;overflow:hidden;position:relative}
+.bar .fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--rose),var(--amber));
+  transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.bar .v{font-family:'Space Mono',monospace;font-size:13px;color:var(--mist);min-width:42px;text-align:right}
+
+/* TIMELINE */
+.timeline{margin-top:30px;overflow-x:auto;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+.track-row{display:flex;gap:0;min-width:760px}
+.yr{flex:1;min-width:128px;padding:0 14px;border-left:1px solid var(--line);position:relative}
+.yr:first-child{border-left:none}
+.yr .ynum{font-family:'Space Mono',monospace;font-size:13px;color:var(--amber)}
+.yr .age{font-family:'Space Mono',monospace;font-size:10px;color:var(--mist);letter-spacing:.1em}
+.yr .era{font-family:'Fraunces',serif;font-weight:600;font-size:15px;margin:8px 0 2px;min-height:38px;color:var(--cream)}
+.yr .submeta{font-family:'Fraunces',serif;font-style:italic;font-size:12px;color:var(--amber);margin:0 0 12px;min-height:30px;line-height:1.3}
+.yr .vol{height:4px;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--amber));margin-bottom:14px}
+.yr .a1{font-weight:600;font-size:14px;color:var(--cream)}
+.yr .a2{font-size:12px;color:var(--mist);margin-top:2px}
+.yr.partial .ynum::after{content:' ·partial';font-size:9px;color:var(--mist)}
+
+/* GENRE */
+.toggle{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:18px}
+.toggle button{background:transparent;color:var(--mist);border:none;padding:8px 16px;font-family:'Space Mono',monospace;
+  font-size:12px;letter-spacing:.08em;cursor:pointer}
+.toggle button.on{background:var(--amber);color:var(--night);font-weight:700}
+.genrebars{margin-top:20px;max-height:520px;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:7px}
+.gbar{display:grid;grid-template-columns:160px 1fr auto;align-items:center;gap:12px}
+.gbar .nm{font-size:13px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbar.gospel .nm{color:var(--amber)}
+.gbar .track{height:18px;background:var(--dusk);border-radius:5px;overflow:hidden}
+.gbar .fill{height:100%;background:var(--mist);border-radius:5px;transform-origin:left}
+.gbar.gospel .fill{background:linear-gradient(90deg,var(--amber),var(--rose))}
+.gbar .v{font-family:'Space Mono',monospace;font-size:12px;color:var(--mist);min-width:46px;text-align:right}
+
+/* SKIP REPORT */
+.skiphead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.skipbadge{font-family:'Space Mono',monospace;font-size:12px;background:var(--rose);color:var(--night);
+  padding:4px 10px;border-radius:20px;font-weight:700;letter-spacing:.08em}
+.skipgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+@media(max-width:680px){.skipgrid{grid-template-columns:1fr}}
+.skipcard{background:var(--dusk);border:1px solid var(--line);border-radius:16px;padding:22px}
+.skipcard h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin-bottom:4px}
+.skipcard .note{font-size:13px;color:var(--mist);margin-bottom:16px}
+.sk{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.sk .nm{flex:0 0 130px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk .meter{flex:1;height:16px;background:var(--panel);border-radius:5px;overflow:hidden}
+.sk .meter span{display:block;height:100%;border-radius:5px}
+.sk .pct{font-family:'Space Mono',monospace;font-size:12px;min-width:40px;text-align:right}
+.caption{font-size:13px;color:var(--mist);margin-top:14px;font-style:italic;font-family:'Fraunces',serif}
+
+footer{padding:48px 0 70px;border-top:1px solid var(--line);color:var(--mist);font-size:13px}
+.disc{background:var(--dusk);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:18px;font-size:13px;color:var(--mist)}
+.disc b{color:var(--cream)}
+/* Fully hide scrollbars on all three scroll areas (timeline, genre list, main panel)
+   while keeping scroll working — they were overlapping the metrics on desktop */
+::-webkit-scrollbar{width:0;height:0;display:none}
+*{scrollbar-width:none;-ms-overflow-style:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Apple Music · Jan 2018 — Jun 2026 · age 16 → 25</div>
+    <h1>You listen<br>in the <em>dark</em>.</h1>
+    <p class="lede">Eight years of plays, skip-filtered down to what you actually sat through. Your listening peaks near midnight and goes nearly silent at 8 a.m. — so this is a portrait of your after-hours self.</p>
+
+    <div class="clockwrap">
+      <div class="clockbox"><svg id="clock" width="340" height="340" viewBox="0 0 340 340" aria-label="24-hour listening clock"></svg></div>
+      <div class="clockcaption">
+        <div class="eyebrow">Peak hour</div>
+        <div class="big" id="peakHour">—</div>
+        <p class="sub" style="margin-top:10px">Each spoke is one hour of the day; longer + warmer = more listening. The glow clusters at the bottom — late night. The short cold spoke is 8 a.m.</p>
+      </div>
+    </div>
+
+    <div class="statrow" id="statrow"></div>
+  </header>
+
+  <section id="artists">
+    <div class="eyebrow">01 — Who you actually finish</div>
+    <h2>Top artists, skip-filtered</h2>
+    <p class="sub">Ranked by <b>completed listens</b> (plays minus skips), not raw plays. That single change moved Summer Walker above Ariana Grande — you <em>start</em> Ariana constantly but <em>finish</em> Summer Walker.</p>
+    <div class="bars" id="artistBars"></div>
+  </section>
+
+  <section id="evolution">
+    <div class="eyebrow">02 — A typed timeline</div>
+    <h2>How your taste grew up</h2>
+    <p class="sub">Your #1 artist each year, from 16 to 25. Soft R&B → a hard-rap stretch → the Kendrick year → full circle back to R&B. Scroll sideways. Bar thickness = volume that year.</p>
+    <div class="timeline"><div class="track-row" id="timeRow"></div></div>
+  </section>
+
+  <section id="genres">
+    <div class="eyebrow">03 — All 71 of them</div>
+    <h2>Your genre mix</h2>
+    <p class="sub">Inferred from how your playlists are tagged (Apple doesn't tag genre per play). Nothing truncated — every genre present is here. <b>Gospel/Christian is highlighted</b> so it isn't lost behind the R&B and rap.</p>
+    <div class="toggle">
+      <button id="tGroup" class="on">Grouped families</button>
+      <button id="tAll">All 71 genres</button>
+    </div>
+    <div class="genrebars" id="genreBars"></div>
+  </section>
+
+  <section id="skip">
+    <div class="skiphead">
+      <div class="eyebrow">04 — The skip report</div>
+      <span class="skipbadge" id="skipBadge">CAPTAIN SKIPPER</span>
+    </div>
+    <h2>Skipping is a personality trait</h2>
+    <p class="sub" id="skipIntro">—</p>
+    <div class="skipgrid">
+      <div class="skipcard">
+        <h3>Most skipped</h3>
+        <div class="note">Big names you queue up… then bail on. (min. 200 plays)</div>
+        <div id="skipBoard"></div>
+        <div class="caption">You keep giving these a shot. The data says you keep changing your mind.</div>
+      </div>
+      <div class="skipcard">
+        <h3>Ride or die</h3>
+        <div class="note">The ones you let play out. Lowest skip rates.</div>
+        <div id="loyalBoard"></div>
+        <div class="caption">When these come on, the thumb stays still.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="eyebrow">Reading this honestly</div>
+    <div class="disc">
+      <b>What's solid:</b> top artists, songs, hourly pattern, and the year-by-year evolution all come straight from ~56k play-history rows.<br><br>
+      <b>What's approximate:</b> genre is <b>playlist-derived</b>, not per-play — directionally true, not exact. The <b>2022–2023 dip</b> in volume is likely a sync gap (subscription began Jul 2023), not a real listening drop. <b>2026 is a partial year.</b> A skip isn't always rejection — sometimes it's just mood.
+    </div>
+    <p style="margin-top:22px">Built from a personal Apple Media Services export · skip-filtered · after-hours edition.</p>
+  </footer>
+
+</div>
+
+<script>
+const DATA = {
+ "stats": {
+  "total_completed": 39330,
+  "total_raw": 61670,
+  "total_skips": 39990,
+  "unique_tracks": 12523,
+  "unique_artists": 3125,
+  "date_min": "2018-01-28",
+  "date_max": "2026-06-10",
+  "overall_skip_rate": 0.648
+ },
+ "top_artists": [
+  {
+   "artist": "Summer Walker",
+   "completed": 1359,
+   "raw": 1886,
+   "skip_rate": 0.279
+  },
+  {
+   "artist": "Ariana Grande",
+   "completed": 1126,
+   "raw": 2002,
+   "skip_rate": 0.438
+  },
+  {
+   "artist": "Gunna",
+   "completed": 1020,
+   "raw": 1477,
+   "skip_rate": 0.309
+  },
+  {
+   "artist": "Drake",
+   "completed": 1003,
+   "raw": 1627,
+   "skip_rate": 0.384
+  },
+  {
+   "artist": "Roddy Ricch",
+   "completed": 886,
+   "raw": 1311,
+   "skip_rate": 0.324
+  },
+  {
+   "artist": "Babyface Ray",
+   "completed": 824,
+   "raw": 1203,
+   "skip_rate": 0.315
+  },
+  {
+   "artist": "Lil Durk",
+   "completed": 794,
+   "raw": 1187,
+   "skip_rate": 0.331
+  },
+  {
+   "artist": "SZA",
+   "completed": 639,
+   "raw": 887,
+   "skip_rate": 0.28
+  },
+  {
+   "artist": "Young Thug",
+   "completed": 634,
+   "raw": 862,
+   "skip_rate": 0.265
+  },
+  {
+   "artist": "YoungBoy NBA",
+   "completed": 592,
+   "raw": 930,
+   "skip_rate": 0.363
+  },
+  {
+   "artist": "Mariah the Scientist",
+   "completed": 505,
+   "raw": 732,
+   "skip_rate": 0.31
+  },
+  {
+   "artist": "Justin Bieber",
+   "completed": 466,
+   "raw": 707,
+   "skip_rate": 0.341
+  },
+  {
+   "artist": "Kehlani",
+   "completed": 461,
+   "raw": 697,
+   "skip_rate": 0.339
+  },
+  {
+   "artist": "Latto",
+   "completed": 445,
+   "raw": 646,
+   "skip_rate": 0.311
+  },
+  {
+   "artist": "Future",
+   "completed": 438,
+   "raw": 733,
+   "skip_rate": 0.402
+  }
+ ],
+ "top_songs": [
+  {
+   "song": "Summer Walker - Session 32",
+   "completed": 173
+  },
+  {
+   "song": "Summer Walker - Body",
+   "completed": 134
+  },
+  {
+   "song": "Tems - I'm Not Sure",
+   "completed": 125
+  },
+  {
+   "song": "Summer Walker - I'm There",
+   "completed": 124
+  },
+  {
+   "song": "Babyface Ray - Go Yard",
+   "completed": 99
+  },
+  {
+   "song": "Justin Bieber - YUKON",
+   "completed": 92
+  },
+  {
+   "song": "BandGang Lonnie Bands - Talk That 2020",
+   "completed": 86
+  },
+  {
+   "song": "Toosii & Jacquees - Never Leave",
+   "completed": 85
+  },
+  {
+   "song": "Summer Walker - Girls Need Love",
+   "completed": 84
+  },
+  {
+   "song": "Ariana Grande - thank u, next",
+   "completed": 81
+  },
+  {
+   "song": "Roddy Ricch - High Fashion (feat. Mustard)",
+   "completed": 78
+  },
+  {
+   "song": "kwn - idea of love",
+   "completed": 78
+  }
+ ],
+ "years": [
+  {
+   "year": 2018,
+   "age": 17,
+   "completed": 3335,
+   "era": "Soft R&B Era",
+   "subtitle": "he loves me, he loves me not",
+   "partial": false,
+   "top": [
+    {
+     "artist": "Summer Walker",
+     "completed": 375
+    },
+    {
+     "artist": "Ariana Grande",
+     "completed": 300
+    },
+    {
+     "artist": "H.E.R.",
+     "completed": 184
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "age": 18,
+   "completed": 5476,
+   "era": "Blooming into Rap",
+   "subtitle": "adulthood calls for exploration",
+   "partial": false,
+   "top": [
+    {
+     "artist": "Summer Walker",
+     "completed": 419
+    },
+    {
+     "artist": "Roddy Ricch",
+     "completed": 335
+    },
+    {
+     "artist": "Ariana Grande",
+     "completed": 329
+    },
+    {
+     "artist": "Megan Thee Stallion",
+     "completed": 167
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "age": 19,
+   "completed": 6735,
+   "era": "Hard Rap Era",
+   "subtitle": "you think you're tough huh",
+   "partial": false,
+   "top": [
+    {
+     "artist": "Future",
+     "completed": 418
+    },
+    {
+     "artist": "Summer Walker",
+     "completed": 281
+    },
+    {
+     "artist": "Tory Lanez",
+     "completed": 256
+    },
+    {
+     "artist": "YoungBoy NBA",
+     "completed": 226
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "age": 20,
+   "completed": 6416,
+   "era": "Heavy Rotation",
+   "subtitle": "appreciating the flow",
+   "partial": false,
+   "top": [
+    {
+     "artist": "Lil Durk",
+     "completed": 404
+    },
+    {
+     "artist": "Drake",
+     "completed": 381
+    },
+    {
+     "artist": "Summer Walker",
+     "completed": 241
+    },
+    {
+     "artist": "Babyface Ray",
+     "completed": 239
+    }
+   ]
+  },
+  {
+   "year": 2022,
+   "age": 21,
+   "completed": 1916,
+   "era": "Riding the Wave",
+   "subtitle": "word for word",
+   "partial": false,
+   "top": [
+    {
+     "artist": "Gunna",
+     "completed": 310
+    },
+    {
+     "artist": "Babyface Ray",
+     "completed": 276
+    },
+    {
+     "artist": "Lil Durk",
+     "completed": 147
+    },
+    {
+     "artist": "Mariah the Scientist",
+     "completed": 104
+    }
+   ]
+  },
+  {
+   "year": 2023,
+   "age": 22,
+   "completed": 1898,
+   "era": "Quiet Year (thin data)",
+   "subtitle": "everything okay there?",
+   "partial": false,
+   "top": [
+    {
+     "artist": "Gunna",
+     "completed": 95
+    },
+    {
+     "artist": "Rod Wave",
+     "completed": 91
+    },
+    {
+     "artist": "Rylo Rodriguez",
+     "completed": 85
+    },
+    {
+     "artist": "Drake",
+     "completed": 59
+    }
+   ]
+  },
+  {
+   "year": 2024,
+   "age": 23,
+   "completed": 4034,
+   "era": "The Kendrick Year",
+   "subtitle": "sometimes you gotta pop out",
+   "partial": false,
+   "top": [
+    {
+     "artist": "Kendrick Lamar",
+     "completed": 271
+    },
+    {
+     "artist": "Ariana Grande",
+     "completed": 246
+    },
+    {
+     "artist": "Beyonc\u00e9",
+     "completed": 213
+    },
+    {
+     "artist": "Gunna",
+     "completed": 203
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "age": 24,
+   "completed": 6802,
+   "era": "Full Circle to R&B",
+   "subtitle": "back to those slow jams you love",
+   "partial": false,
+   "top": [
+    {
+     "artist": "Summer Walker",
+     "completed": 366
+    },
+    {
+     "artist": "Mariah the Scientist",
+     "completed": 287
+    },
+    {
+     "artist": "Gunna",
+     "completed": 229
+    },
+    {
+     "artist": "PARTYNEXTDOOR",
+     "completed": 199
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "age": 25,
+   "completed": 2718,
+   "era": "Now",
+   "subtitle": "still writing this one",
+   "partial": true,
+   "top": [
+    {
+     "artist": "Latto",
+     "completed": 182
+    },
+    {
+     "artist": "Drake",
+     "completed": 118
+    },
+    {
+     "artist": "kwn",
+     "completed": 86
+    },
+    {
+     "artist": "Kirk Franklin",
+     "completed": 74
+    }
+   ]
+  }
+ ],
+ "hours": [
+  {
+   "hour": 0,
+   "plays": 4509
+  },
+  {
+   "hour": 1,
+   "plays": 4456
+  },
+  {
+   "hour": 2,
+   "plays": 3908
+  },
+  {
+   "hour": 3,
+   "plays": 3913
+  },
+  {
+   "hour": 4,
+   "plays": 2597
+  },
+  {
+   "hour": 5,
+   "plays": 1847
+  },
+  {
+   "hour": 6,
+   "plays": 1025
+  },
+  {
+   "hour": 7,
+   "plays": 782
+  },
+  {
+   "hour": 8,
+   "plays": 366
+  },
+  {
+   "hour": 9,
+   "plays": 981
+  },
+  {
+   "hour": 10,
+   "plays": 1645
+  },
+  {
+   "hour": 11,
+   "plays": 2007
+  },
+  {
+   "hour": 12,
+   "plays": 1992
+  },
+  {
+   "hour": 13,
+   "plays": 2578
+  },
+  {
+   "hour": 14,
+   "plays": 2690
+  },
+  {
+   "hour": 15,
+   "plays": 3121
+  },
+  {
+   "hour": 16,
+   "plays": 3817
+  },
+  {
+   "hour": 17,
+   "plays": 4298
+  },
+  {
+   "hour": 18,
+   "plays": 4536
+  },
+  {
+   "hour": 19,
+   "plays": 4118
+  },
+  {
+   "hour": 20,
+   "plays": 3923
+  },
+  {
+   "hour": 21,
+   "plays": 4192
+  },
+  {
+   "hour": 22,
+   "plays": 4664
+  },
+  {
+   "hour": 23,
+   "plays": 4420
+  }
+ ],
+ "genres_all": [
+  {
+   "genre": "R&B/Soul",
+   "pct": 9.8,
+   "w": 5225
+  },
+  {
+   "genre": "Hip Hop/Rap",
+   "pct": 9.4,
+   "w": 5011
+  },
+  {
+   "genre": "Pop",
+   "pct": 7.91,
+   "w": 4219
+  },
+  {
+   "genre": "Rap",
+   "pct": 6.67,
+   "w": 3554
+  },
+  {
+   "genre": "Contemporary R&B",
+   "pct": 6.6,
+   "w": 3517
+  },
+  {
+   "genre": "Rock",
+   "pct": 6.05,
+   "w": 3226
+  },
+  {
+   "genre": "Soul",
+   "pct": 3.02,
+   "w": 1608
+  },
+  {
+   "genre": "Hardcore Rap",
+   "pct": 2.95,
+   "w": 1573
+  },
+  {
+   "genre": "Adult Contemporary",
+   "pct": 2.92,
+   "w": 1558
+  },
+  {
+   "genre": "Dance",
+   "pct": 2.86,
+   "w": 1526
+  },
+  {
+   "genre": "Teen Pop",
+   "pct": 2.68,
+   "w": 1430
+  },
+  {
+   "genre": "Dirty South",
+   "pct": 2.63,
+   "w": 1401
+  },
+  {
+   "genre": "Alternative",
+   "pct": 2.56,
+   "w": 1365
+  },
+  {
+   "genre": "Funk",
+   "pct": 2.5,
+   "w": 1332
+  },
+  {
+   "genre": "Electronic",
+   "pct": 2.46,
+   "w": 1312
+  },
+  {
+   "genre": "Hip-Hop",
+   "pct": 2.11,
+   "w": 1125
+  },
+  {
+   "genre": "Pop/Rock",
+   "pct": 2.03,
+   "w": 1084
+  },
+  {
+   "genre": "Vocal",
+   "pct": 1.83,
+   "w": 976
+  },
+  {
+   "genre": "Reggae",
+   "pct": 1.69,
+   "w": 902
+  },
+  {
+   "genre": "Quiet Storm",
+   "pct": 1.47,
+   "w": 786
+  },
+  {
+   "genre": "African",
+   "pct": 1.3,
+   "w": 692
+  },
+  {
+   "genre": "Electronica",
+   "pct": 1.26,
+   "w": 673
+  },
+  {
+   "genre": "Adult Alternative",
+   "pct": 1.16,
+   "w": 619
+  },
+  {
+   "genre": "Afrobeats",
+   "pct": 1.13,
+   "w": 603
+  },
+  {
+   "genre": "Disco",
+   "pct": 1.08,
+   "w": 577
+  },
+  {
+   "genre": "Gangsta Rap",
+   "pct": 1.04,
+   "w": 555
+  },
+  {
+   "genre": "Soundtrack",
+   "pct": 0.95,
+   "w": 507
+  },
+  {
+   "genre": "Christian & Gospel",
+   "pct": 0.89,
+   "w": 474
+  },
+  {
+   "genre": "Underground Rap",
+   "pct": 0.77,
+   "w": 409
+  },
+  {
+   "genre": "Children's Music",
+   "pct": 0.65,
+   "w": 349
+  },
+  {
+   "genre": "Alternative Rap",
+   "pct": 0.65,
+   "w": 346
+  },
+  {
+   "genre": "Country",
+   "pct": 0.65,
+   "w": 346
+  },
+  {
+   "genre": "New Age",
+   "pct": 0.58,
+   "w": 310
+  },
+  {
+   "genre": "Modern Dancehall",
+   "pct": 0.57,
+   "w": 305
+  },
+  {
+   "genre": "Gospel",
+   "pct": 0.55,
+   "w": 291
+  },
+  {
+   "genre": "Contemporary Gospel",
+   "pct": 0.53,
+   "w": 285
+  },
+  {
+   "genre": "Contemporary Country",
+   "pct": 0.49,
+   "w": 262
+  },
+  {
+   "genre": "Honky Tonk",
+   "pct": 0.49,
+   "w": 262
+  },
+  {
+   "genre": "Singer/Songwriter",
+   "pct": 0.46,
+   "w": 245
+  },
+  {
+   "genre": "Neo-Soul",
+   "pct": 0.44,
+   "w": 233
+  },
+  {
+   "genre": "American Trad Rock",
+   "pct": 0.39,
+   "w": 209
+  },
+  {
+   "genre": "Jazz",
+   "pct": 0.38,
+   "w": 200
+  },
+  {
+   "genre": "Hard Rock",
+   "pct": 0.35,
+   "w": 187
+  },
+  {
+   "genre": "Arena Rock",
+   "pct": 0.33,
+   "w": 177
+  },
+  {
+   "genre": "CCM",
+   "pct": 0.26,
+   "w": 140
+  },
+  {
+   "genre": "East Coast Rap",
+   "pct": 0.21,
+   "w": 114
+  },
+  {
+   "genre": "West Coast Rap",
+   "pct": 0.21,
+   "w": 113
+  },
+  {
+   "genre": "Inspirational",
+   "pct": 0.2,
+   "w": 107
+  },
+  {
+   "genre": "Fusion",
+   "pct": 0.18,
+   "w": 97
+  },
+  {
+   "genre": "Blues-Rock",
+   "pct": 0.18,
+   "w": 94
+  },
+  {
+   "genre": "Afro-Beat",
+   "pct": 0.17,
+   "w": 89
+  },
+  {
+   "genre": "TV Soundtrack",
+   "pct": 0.17,
+   "w": 89
+  },
+  {
+   "genre": "Vocal Pop",
+   "pct": 0.13,
+   "w": 67
+  },
+  {
+   "genre": "World",
+   "pct": 0.11,
+   "w": 61
+  },
+  {
+   "genre": "Disney",
+   "pct": 0.1,
+   "w": 54
+  },
+  {
+   "genre": "Musicals",
+   "pct": 0.1,
+   "w": 54
+  },
+  {
+   "genre": "Original Score",
+   "pct": 0.1,
+   "w": 54
+  },
+  {
+   "genre": "Soft Rock",
+   "pct": 0.1,
+   "w": 53
+  },
+  {
+   "genre": "Contemporary Jazz",
+   "pct": 0.08,
+   "w": 45
+  },
+  {
+   "genre": "Latin",
+   "pct": 0.07,
+   "w": 39
+  },
+  {
+   "genre": "Praise & Worship",
+   "pct": 0.07,
+   "w": 37
+  },
+  {
+   "genre": "Motown",
+   "pct": 0.07,
+   "w": 35
+  },
+  {
+   "genre": "Roots Reggae",
+   "pct": 0.07,
+   "w": 35
+  },
+  {
+   "genre": "Crossover Jazz",
+   "pct": 0.06,
+   "w": 33
+  },
+  {
+   "genre": "Holiday",
+   "pct": 0.03,
+   "w": 18
+  },
+  {
+   "genre": "Standards",
+   "pct": 0.03,
+   "w": 14
+  },
+  {
+   "genre": "Vocal Jazz",
+   "pct": 0.03,
+   "w": 14
+  },
+  {
+   "genre": "Halloween",
+   "pct": 0.01,
+   "w": 7
+  },
+  {
+   "genre": "Hard Bop",
+   "pct": 0.01,
+   "w": 4
+  },
+  {
+   "genre": "Smooth Jazz",
+   "pct": 0.01,
+   "w": 3
+  },
+  {
+   "genre": "Bebop",
+   "pct": 0.0,
+   "w": 1
+  }
+ ],
+ "genres_grouped": [
+  {
+   "genre": "Hip-Hop / Rap",
+   "pct": 26.64,
+   "w": 14201
+  },
+  {
+   "genre": "R&B / Soul",
+   "pct": 23.89,
+   "w": 12736
+  },
+  {
+   "genre": "Pop",
+   "pct": 15.93,
+   "w": 8495
+  },
+  {
+   "genre": "Rock / Alt",
+   "pct": 13.16,
+   "w": 7014
+  },
+  {
+   "genre": "Electronic / Dance",
+   "pct": 8.24,
+   "w": 4393
+  },
+  {
+   "genre": "Afro / Reggae / World",
+   "pct": 4.72,
+   "w": 2518
+  },
+  {
+   "genre": "Soundtrack / Other",
+   "pct": 2.7,
+   "w": 1442
+  },
+  {
+   "genre": "Gospel / Christian",
+   "pct": 2.5,
+   "w": 1334
+  },
+  {
+   "genre": "Country",
+   "pct": 1.63,
+   "w": 870
+  },
+  {
+   "genre": "Jazz / Blues",
+   "pct": 0.59,
+   "w": 314
+  }
+ ],
+ "skip_board": [
+  {
+   "artist": "Travis Scott",
+   "skip_rate": 0.526,
+   "raw": 268,
+   "completed": 127
+  },
+  {
+   "artist": "21 Savage",
+   "skip_rate": 0.512,
+   "raw": 203,
+   "completed": 99
+  },
+  {
+   "artist": "Mac Miller",
+   "skip_rate": 0.488,
+   "raw": 252,
+   "completed": 129
+  },
+  {
+   "artist": "Alina Baraz",
+   "skip_rate": 0.456,
+   "raw": 237,
+   "completed": 129
+  },
+  {
+   "artist": "Jhen\u00e9 Aiko",
+   "skip_rate": 0.44,
+   "raw": 648,
+   "completed": 363
+  },
+  {
+   "artist": "Ariana Grande",
+   "skip_rate": 0.438,
+   "raw": 2002,
+   "completed": 1126
+  },
+  {
+   "artist": "Cardi B",
+   "skip_rate": 0.438,
+   "raw": 336,
+   "completed": 189
+  },
+  {
+   "artist": "K CAMP",
+   "skip_rate": 0.431,
+   "raw": 262,
+   "completed": 149
+  }
+ ],
+ "loyal_board": [
+  {
+   "artist": "Tems",
+   "skip_rate": 0.207,
+   "raw": 454,
+   "completed": 360
+  },
+  {
+   "artist": "Sabrina Carpenter",
+   "skip_rate": 0.217,
+   "raw": 277,
+   "completed": 217
+  },
+  {
+   "artist": "Jacquees",
+   "skip_rate": 0.231,
+   "raw": 225,
+   "completed": 173
+  },
+  {
+   "artist": "Young Thug",
+   "skip_rate": 0.265,
+   "raw": 862,
+   "completed": 634
+  },
+  {
+   "artist": "Jazmine Sullivan",
+   "skip_rate": 0.268,
+   "raw": 209,
+   "completed": 153
+  },
+  {
+   "artist": "Summer Walker",
+   "skip_rate": 0.279,
+   "raw": 1886,
+   "completed": 1359
+  }
+ ]
+};
+
+// ---------- STATS ----------
+const S=DATA.stats;
+const fmt=n=>n.toLocaleString();
+document.getElementById('statrow').innerHTML = [
+  [fmt(S.total_completed),'completed listens'],
+  [fmt(S.total_skips),'skips (yes, really)'],
+  [fmt(S.unique_tracks),'unique tracks'],
+  ['8.4 yrs','of history'],
+].map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+// ---------- CLOCK ----------
+(function(){
+  const svg=document.getElementById('clock'),cx=170,cy=170,inner=34,maxR=130;
+  const hrs=DATA.hours, mx=Math.max(...hrs.map(h=>h.plays));
+  const peak=hrs.reduce((a,b)=>b.plays>a.plays?b:a);
+  const lab=h=>{const ap=h<12?'am':'pm';let x=h%12;if(x===0)x=12;return x+ap;};
+  document.getElementById('peakHour').textContent=lab(peak.hour)+' – '+lab((peak.hour+1)%24);
+  let el='';
+  hrs.forEach(h=>{
+    const ang=(h.hour/24)*2*Math.PI - Math.PI/2; // 0h at top
+    const len=inner+(h.plays/mx)*(maxR-inner);
+    const x1=cx+Math.cos(ang)*inner, y1=cy+Math.sin(ang)*inner;
+    const x2=cx+Math.cos(ang)*len,   y2=cy+Math.sin(ang)*len;
+    const warm=h.plays/mx; // warmer = more
+    const col=`rgb(${Math.round(157+ (244-157)*warm)},${Math.round(150+(162-150)*warm)},${Math.round(184+(89-184)*warm)})`;
+    const w=h.hour===peak.hour?7:4;
+    el+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${0.5+0.5*warm}"/>`;
+  });
+  // hour ticks
+  [0,6,12,18].forEach(h=>{
+    const ang=(h/24)*2*Math.PI-Math.PI/2;
+    const x=cx+Math.cos(ang)*(maxR+14), y=cy+Math.sin(ang)*(maxR+14);
+    el+=`<text x="${x}" y="${y+4}" fill="#9D96B8" font-family="Space Mono" font-size="11" text-anchor="middle">${lab(h)}</text>`;
+  });
+  el+=`<circle cx="${cx}" cy="${cy}" r="${inner-6}" fill="none" stroke="rgba(157,150,184,.25)"/>`;
+  el+=`<text x="${cx}" y="${cy+4}" fill="#F4A259" font-family="Space Mono" font-size="11" text-anchor="middle">12am</text>`;
+  svg.innerHTML=el;
+})();
+
+// ---------- ARTIST BARS ----------
+(function(){
+  const a=DATA.top_artists, mx=a[0].completed;
+  document.getElementById('artistBars').innerHTML=a.map(x=>{
+    const pct=(x.completed/mx*100).toFixed(1);
+    return `<div class="bar"><div class="nm">${x.artist}</div>
+      <div class="track"><div class="fill" data-w="${pct}"></div></div>
+      <div class="v">${fmt(x.completed)}</div></div>`;
+  }).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('#artistBars .fill').forEach(f=>f.style.transform=`scaleX(${f.dataset.w/100})`));
+})();
+
+// ---------- TIMELINE ----------
+(function(){
+  const ys=DATA.years, mx=Math.max(...ys.map(y=>y.completed));
+  document.getElementById('timeRow').innerHTML=ys.map(y=>{
+    const w=(y.completed/mx*100).toFixed(0);
+    const a1=y.top[0], rest=y.top.slice(1).map(t=>t.artist).join(' · ');
+    return `<div class="yr ${y.partial?'partial':''}">
+      <div class="ynum">${y.year}</div><div class="age">AGE ${y.age}</div>
+      <div class="era">${y.era}</div>
+      <div class="submeta">${y.subtitle||''}</div>
+      <div class="vol" style="width:${Math.max(w,8)}%"></div>
+      <div class="a1">${a1.artist}</div>
+      <div class="a2">${rest}</div></div>`;
+  }).join('');
+})();
+
+// ---------- GENRES ----------
+(function(){
+  const isGospel=g=>/gospel|christ|ccm|inspiration|praise/i.test(g);
+  function render(list){
+    const mx=Math.max(...list.map(x=>x.pct));
+    document.getElementById('genreBars').innerHTML=list.map(x=>{
+      const cls=isGospel(x.genre)?'gbar gospel':'gbar';
+      return `<div class="${cls}"><div class="nm">${x.genre}</div>
+        <div class="track"><div class="fill" style="width:${(x.pct/mx*100).toFixed(1)}%"></div></div>
+        <div class="v">${x.pct.toFixed(1)}%</div></div>`;
+    }).join('');
+  }
+  const bG=document.getElementById('tGroup'), bA=document.getElementById('tAll');
+  bG.onclick=()=>{bG.classList.add('on');bA.classList.remove('on');render(DATA.genres_grouped);};
+  bA.onclick=()=>{bA.classList.add('on');bG.classList.remove('on');render(DATA.genres_all);};
+  render(DATA.genres_grouped);
+})();
+
+// ---------- SKIP ----------
+(function(){
+  const rate=Math.round(DATA.stats.overall_skip_rate*100);
+  document.getElementById('skipIntro').innerHTML=`Across everything, you skip about <b>${rate}%</b> of what you play — roughly <b>${fmt(DATA.stats.total_skips)}</b> skips. That's not a flaw in the data; that's just how you listen. You're a hunter, always reaching for the next one.`;
+  const row=(x,color)=>`<div class="sk"><div class="nm">${x.artist}</div>
+    <div class="meter"><span style="width:${Math.round(x.skip_rate*100)}%;background:${color}"></span></div>
+    <div class="pct">${Math.round(x.skip_rate*100)}%</div></div>`;
+  document.getElementById('skipBoard').innerHTML=DATA.skip_board.map(x=>row(x,'var(--rose)')).join('');
+  document.getElementById('loyalBoard').innerHTML=DATA.loyal_board.map(x=>row(x,'var(--amber)')).join('');
+})();
+</script>
+</body>
+</html>
